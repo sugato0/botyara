@@ -112,3 +112,7 @@ async def main():
 
 if __name__ == '__main__':
     asyncio.run(main())
+
+
+#git clone -b название_ветки ссылка_на_проект
+#git checkout -b название_новой_ветки_hw
