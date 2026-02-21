@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from environs import Env
-# from os import getenv
 
 @dataclass
 class TgBot:
@@ -9,8 +8,7 @@ class TgBot:
 @dataclass
 class Config:
     bot: TgBot
-# pip install dotenv
-def load_config(path:str | None = None) -> Config:
+def load_config(path = None) -> Config:
     env = Env()
     env.read_env(path)
     return Config(
