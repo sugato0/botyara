@@ -46,11 +46,6 @@ dp = Dispatcher()
 # async def media_handler(message: Message):
 #     await message.answer("медийка тут")
 #
-#
-#
-#
-#
-#
 # # @dp.message(Command(commands=["start"], prefix="$"))
 # @dp.message(CommandStart())
 # async def process_start(message: Message):
@@ -93,22 +88,43 @@ dp = Dispatcher()
 # из этого множества и отвечать им: "Добро пожаловать в тайный клуб!".
 # Для всех остальных команда должна игнорироваться (не давать никакого ответа).
 
-VIP = {11944004057, 24324124324, 32424234324}
-@dp.message(Command(commands=["secret"]), F.from_user.id.in_(VIP))
-async def process_help(message: Message):
-    await message.answer("Добро пожаловать в тайный клуб!")
+# VIP = {11944004057, 24324124324, 32424234324}
+# @dp.message(Command(commands=["secret"]), F.from_user.id.in_(VIP))
+# async def process_help(message: Message):
+#     await message.answer("Добро пожаловать в тайный клуб!")
 
+#
+# Напишите бота-модератора, который:
+# Если в тексте сообщения (без учёта регистра) содержится слово "спам" —
+# отвечает: "⚠️ Обнаружено подозрительное сообщение!"
+# Если в тексте содержится слово "привет" — отвечает: "👋 И тебе привет!"
+# На остальные текстовые сообщения отвечает: "Сообщение чистое ✓"
 
+# @dp.message(F.text)
+# async def validate_text(message: Message):
+#     if "спам" in message.text.lower():
+#         await message.answer("⚠️ Обнаружено подозрительное сообщение!")
 
+# @dp.message(F.text.lower().contains('спам'))
+# async def validate_text(message: Message):
+#     await message.answer("⚠️ Обнаружено подозрительное сообщение!")
 
-
-
+# Напишите бота, который различает обычные сообщения и ответы (reply):
+# Если пользователь отвечает на какое-то сообщение (reply), бот пишет: "Вижу, ты кому-то отвечаешь!"
+# Если это обычное сообщение без ответа, бот пишет: "Это просто сообщение в пустоту"
+# Подсказка: используйте F.reply_to_message —
+# этот атрибут существует только у сообщений,
+# которые являются ответом на другое сообщение.
+# @dp.message(F.reply_to_message)
+# async def reply(message: Message):
+#     await message.answer("Вижу, ты кому-то отвечаешь!")
+#
+# @dp.message()
+# async def else_text(message: Message):
+#     await message.answer("Сообщение чистое ✓")
 
 async def main():
     await dp.start_polling(bot)
-
-
-
 
 if __name__ == '__main__':
     asyncio.run(main())
