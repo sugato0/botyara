@@ -9,6 +9,9 @@ bot_token = config.bot.token
 bot = Bot(token=bot_token)
 dp = Dispatcher()
 
+
+
+
 # домашняя папка пользователя
 HOME_DIR = Path.home()
 #рабочий стол
